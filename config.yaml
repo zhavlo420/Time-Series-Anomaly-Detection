@@ -1,0 +1,37 @@
+project:
+  name: "Anomaly Detection in Time Series"
+  id: "PROJECT_0287"
+  random_seed: 42
+
+data:
+  path: "data/sample_timeseries.csv"
+  date_col: "date"
+  target_col: "value"
+  periods: 365
+  freq: "D"
+  start_date: "2024-01-01"
+  missing_rate: 0.02
+  anomaly_count: 14
+
+features:
+  lags: [1, 7, 14]
+  rolling_windows: [7, 14]
+  include_calendar: true
+
+validation:
+  test_size: 60
+  walk_forward_splits: 4
+  interval_z: 2.5
+
+model:
+  n_estimators: 300
+  max_depth: null
+  random_state: 42
+  isolation_forest_contamination: 0.04
+
+outputs:
+  artifacts_dir: "artifacts"
+  model_path: "artifacts/rf_forecaster.joblib"
+  metrics_path: "artifacts/metrics.json"
+  predictions_path: "artifacts/predictions.csv"
+  plot_path: "artifacts/anomaly_detection_report.png"
